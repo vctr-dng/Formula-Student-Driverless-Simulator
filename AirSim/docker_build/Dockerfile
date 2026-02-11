@@ -45,7 +45,21 @@ RUN apt-get update && apt-get install -y \
     rsync \
     && apt-get clean
 
-WORKDIR /home/airsim/Formula-Student-Driverless-Simulator/AirSim
+ARG USER_ID=1000
+ARG GROUP_ID=1000
+
+ENV USER_ID=${USER_ID}
+ENV GROUP_ID=${GROUP_ID}
+ENV USER_NAME=airsim
+
+RUN groupadd -g $GROUP_ID $USER_NAME && \
+    useradd -m -u $USER_ID -g $USER_NAME $USER_NAME && \
+    echo "$USER_NAME ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers && \
+    chown -R $USER_ID:$GROUP_ID /home/$USER_NAME && \
+    chmod -R 755 /home/$USER_NAME
+
+WORKDIR /home/$USER_NAME/Formula-Student-Driverless-Simulator/AirSim
 
 ENTRYPOINT ["/bin/bash"]
 
+USER $USER_NAME

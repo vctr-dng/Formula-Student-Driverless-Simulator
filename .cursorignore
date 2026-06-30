@@ -1,0 +1,3 @@
+# Git LFS – Unreal Engine assets (binary, not useful for indexing)
+*.uasset
+*.umap
